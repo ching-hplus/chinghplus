@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業5 - Canva設計演練</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40de764e-7bbd-801b-84ab-d264adf6f9c9" class="page sans"><header><h1 class="page-title" dir="auto">作業5 - Canva設計演練</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="40de764e-7bbd-8036-9d90-db2eff814296" class="" dir="auto">113405095 廣告三 李寈</p><h1 id="40de764e-7bbd-8194-b236-f994bb100ae8" class="" dir="auto">Canva 海報設計改版與拆解練習筆記</h1><p id="40de764e-7bbd-81fe-94a2-ce344dc1a437" class="" dir="auto">本筆記記錄了兩組不同風格 Canva 範本的視覺拆解、主題轉譯、改版過程與設計微調建議，適合用於積累平面設計與排版經驗。</p><hr id="40de764e-7bbd-81df-9187-fc2e12b0c824" dir="auto"/><h2 id="40de764e-7bbd-8195-8227-f6eb0a582367" class="" dir="auto">案例一：Grunge / Neo-Retro 復古雜誌風海報</h2><h4 id="40de764e-7bbd-80ff-a457-ff24326659a6" class="" dir="auto">原範本</h4><figure id="40de764e-7bbd-802a-842b-de77659c9037" class="image" data-notion-image="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster.png" dir="ltr"><a href="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster.png"><img style="width:384px" src="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster.png"/></a></figure><h4 id="40de764e-7bbd-801d-8e61-f81151002f5d" class="" dir="auto">重新設計</h4><figure id="40de764e-7bbd-8034-8bd2-e5ca4f380e89" class="image" data-notion-image="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster_(2).png" dir="ltr"><a href="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster_(2).png"><img style="width:384px" src="Black_Dark_Grunge_Trendy_Fruit_Quote_Poster_(2).png"/></a></figure><h3 id="40de764e-7bbd-81c9-8674-d3f57e835e92" class="" dir="auto">1. 原範本視覺特徵</h3><ul id="40de764e-7bbd-811f-87a1-fd610f86d27e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題</strong>：Fruit Quote Poster（水果主題海報）</li></ul><ul id="40de764e-7bbd-8158-ae39-c831270c2f54" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺核心</strong>：高對比大襯線體（Serif）、半色調（Halftone）網點質感、底片雜訊、圖層壓疊與手繪劃線裝飾。</li></ul><h3 id="40de764e-7bbd-8142-8538-d2cd14ba0945" class="" dir="auto">2. 學習與改版方向</h3><ol type="1" id="40de764e-7bbd-81cb-b175-c5c9c4bb06d6" class="numbered-list" start="1" dir="auto"><li><strong>圖層前後關係與穿透感 (Layering &amp; Masking)</strong>：練習去背主體與大標題文字之間的穿插與遮擋，創造立體空間感。</li></ol><ol type="1" id="40de764e-7bbd-8141-8154-d5e360eb32f2" class="numbered-list" start="2" dir="auto"><li><strong>質感與濾鏡效果 (Texturing &amp; Print FX)</strong>：善用 Halftone、Noise、Dust &amp; Scratches 等紋理疊加，營造印刷瑕疵的復古感。</li></ol><ol type="1" id="40de764e-7bbd-815d-84f9-c5b5f057dab9" class="numbered-list" start="3" dir="auto"><li><strong>字體層級與排版佈局 (Typography Hierarchy)</strong>：大標題選用高個性 Display 體，搭配小字級無襯線體，拉開視線焦點。</li></ol><ol type="1" id="40de764e-7bbd-8114-a043-fdadb9e3fe66" class="numbered-list" start="4" dir="auto"><li><strong>配色與氛圍調控 (Color Palette)</strong>：嘗試雙色調（Duotone）或高對比螢光配色（酸性風格）。</li></ol><h3 id="40de764e-7bbd-8114-bcd1-ebb76351500c" class="" dir="auto">3. 改版實作與優化歷程（主題：Telephone 復古電話）</h3><ul id="40de764e-7bbd-81e3-a438-f2c919e26570" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>實作焦點</strong>：<ul id="40de764e-7bbd-81b6-b506-cadb8c339d7a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">主體替換為老式撥號電話與懸掛聽筒。</li></ul><ul id="40de764e-7bbd-8132-8cce-f549a04b3ffc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">聽筒與大字「OH, TELEPHONE」交疊，成功創造重力感與前後空間。</li></ul><ul id="40de764e-7bbd-8159-83ce-eb06f55017b5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">半色調點陣與實物質感的對比，增添媒材豐富度。</li></ul></li></ul><ul id="40de764e-7bbd-81ac-b06a-db2fd5cc2c0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>關鍵優化（微調細節）</strong>：<ul id="40de764e-7bbd-810b-92ed-daf2e38d68e6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>文字識讀性</strong>：將右上角「TELEPHONE」大標題適度向左拉出，露出「P、H、O、N」等字母結構，解決因主體遮擋過多導致的閱讀困難。</li></ul><ul id="40de764e-7bbd-8165-8bad-f96ca2b45e97" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>對角線平衡</strong>：左下重力感聽筒與右上大標題形成穩定的對角線張力。</li></ul></li></ul><hr id="40de764e-7bbd-8109-8a6a-cb2f3eae7b7f" dir="auto"/><h2 id="40de764e-7bbd-8161-a40c-f05bf969aa11" class="" dir="auto">案例二：Doodle / Hand-drawn 手繪童趣風海報</h2><h4 id="40de764e-7bbd-80e8-9fda-da28a4063343" class="" dir="auto">原範本</h4><figure id="40de764e-7bbd-803d-9cc5-de60f16a8404" class="image" data-notion-image="%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88.png" dir="ltr"><a href="%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88.png"><img style="width:384px" src="%E6%9C%AA%E5%91%BD%E5%90%8D%E8%A8%AD%E8%A8%88.png"/></a></figure><h4 id="40de764e-7bbd-8085-b06a-e6fdbf88bec1" class="" dir="auto">重新設計</h4><figure id="40de764e-7bbd-805f-928c-ef4af2aff7a6" class="image" data-notion-image="%E7%94%A2%E5%89%B5%E5%92%96%E5%95%A1%E5%BB%B3_(2).png" dir="ltr"><a href="%E7%94%A2%E5%89%B5%E5%92%96%E5%95%A1%E5%BB%B3_(2).png"><img style="width:384px" src="%E7%94%A2%E5%89%B5%E5%92%96%E5%95%A1%E5%BB%B3_(2).png"/></a></figure><h3 id="40de764e-7bbd-8167-b6ce-f5079e52819c" class="" dir="auto">1. 原範本視覺特徵</h3><ul id="40de764e-7bbd-8162-8000-c7c292efba00" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主題</strong>：Birthday Party Birthday Card（生日派對邀卡）</li></ul><ul id="40de764e-7bbd-8118-8eed-c356ea0d8117" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺核心</strong>：簡約線條手繪插畫、溫馨童趣風格、低飽和撞色（綠/紅/米白）、手寫感字體。</li></ul><h3 id="40de764e-7bbd-81fe-8a95-ee23ad399412" class="" dir="auto">2. 學習與改版方向</h3><ol type="1" id="40de764e-7bbd-8133-b8af-da1e94501812" class="numbered-list" start="1" dir="auto"><li><strong>主題與插畫置換 (Theme Swap)</strong>：替換主視覺物件（如：咖啡、相機、底片），保持手繪線條的統一感。</li></ol><ol type="1" id="40de764e-7bbd-81f8-b074-f582c249dd57" class="numbered-list" start="2" dir="auto"><li><strong>質感與底色變化 (Color &amp; Paper FX)</strong>：嘗試牛皮紙紋理（Kraft Paper）、深色夜間模式等不同場景氛圍。</li></ol><ol type="1" id="40de764e-7bbd-8157-a702-ea81cf8a6190" class="numbered-list" start="3" dir="auto"><li><strong>中英字體搭配 (Font Pairing)</strong>：選用手寫感繁體中文字體，練習中文標題在簡約插畫構圖中的比例掌控。</li></ol><ol type="1" id="40de764e-7bbd-817f-a9e1-cf350806b9d7" class="numbered-list" start="4" dir="auto"><li><strong>符號與網格安排 (Layout &amp; Details)</strong>：運用星芒、塗鴉符號引導視線。</li></ol><h3 id="40de764e-7bbd-8175-8e97-e1f04b0bedc6" class="" dir="auto">3. 改版實作與優化歷程（主題：產創咖啡廳 Startup Cafe）</h3><ul id="40de764e-7bbd-817b-9beb-c6b8b15872d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>實作焦點</strong>：<ul id="40de764e-7bbd-8135-9717-ebc1b55a2de0" class="bulleted-list" dir="auto"><li style="list-style-type:circle">主視覺替換為手繪鮮奶油咖啡特調、貓咪餅乾與咖啡豆。</li></ul><ul id="40de764e-7bbd-817b-b751-d67ce096e437" class="bulleted-list" dir="auto"><li style="list-style-type:circle">色彩改為「溫暖亮橙 ＋ 柔和靛藍 ＋ 奶油米白」，傳達輕鬆療癒的咖啡廳氣息。</li></ul><ul id="40de764e-7bbd-81f3-960b-d1030cdcab0d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">選用親和力強的手寫繁體中文字型「產創咖啡廳」。</li></ul></li></ul><ul id="40de764e-7bbd-8121-bfcd-f9e09f68188f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>關鍵優化（微調細節）</strong>：<ul id="40de764e-7bbd-816f-af5b-f92a4641fba3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>標題節奏</strong>：調整頂部副標題 <code>A CAFE FOR YOUR HAPPINESS</code> 的單字間距，使其均勻舒暢。</li></ul><ul id="40de764e-7bbd-8153-9f23-f00021207635" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>細節填補與視覺對角線</strong>：將右下角四角星擺放至「產創咖啡廳」標題右上角，充實中文字產生的留白，並與左下橘色星芒形成對角線呼應。</li></ul></li></ul><hr id="40de764e-7bbd-818c-9fd8-c74a143dc9b8" dir="auto"/><h2 id="40de764e-7bbd-8189-937e-e14a1a8a45d1" class="" dir="auto">💡 海報改版的核心學習心法總結</h2><ol type="1" id="40de764e-7bbd-811d-b12e-fce21ca97f7c" class="numbered-list" start="1" dir="auto"><li><strong>先抓骨架，再換肉身</strong>：拆解原範本的視覺層級（大標題/主視覺/小標/背景質感），只換主題與元素，保留優質構圖。</li></ol><ol type="1" id="40de764e-7bbd-811f-8f68-ec08d1bffe15" class="numbered-list" start="2" dir="auto"><li><strong>文字識讀性永遠優先</strong>：做穿透或遮擋效果時，文字至少要露出足夠辨識的特徵結構。</li></ol><ol type="1" id="40de764e-7bbd-8149-bc0a-f477005adde9" class="numbered-list" start="3" dir="auto"><li><strong>注重視覺重量平衡</strong>：運用對角線元素（符號、主體方向、字體位置）來牽引觀者視線，避免畫面過度傾斜。</li></ol><hr id="40de764e-7bbd-801f-8a12-e4cd9477eb42" dir="auto"/><h4 id="40de764e-7bbd-8098-b554-eb4463f58545" class="" dir="auto">canva連結</h4><p id="40de764e-7bbd-80fc-b2ae-e4586695c359" class="" dir="auto"><a href="https://canva.link/p3y61jv0zu4yzqr">https://canva.link/p3y61jv0zu4yzqr</a></p><p id="40de764e-7bbd-80dd-9d7a-ed673b3556f7" class="" dir="auto"><a href="https://canva.link/3jfy0nh5bb6bv1j">https://canva.link/3jfy0nh5bb6bv1j</a></p><h4 id="40de764e-7bbd-8092-8a1b-cf13dd7f3cab" class="" dir="auto">ai對話</h4><p id="40de764e-7bbd-8011-8ff5-d1f3d4adbd6f" class="" dir="auto"><a href="https://share.gemini.google/4tFsZSOWaJBC">https://share.gemini.google/4tFsZSOWaJBC</a></p><hr id="40de764e-7bbd-809e-8d14-f7d681aae8c3" dir="auto"/><h3 id="40de764e-7bbd-8041-974b-f7995bf6e353" class="" dir="auto">心得</h3><p id="40de764e-7bbd-804b-87db-f6e3d240af55" class="" dir="auto">我覺得ai意外地可以給出很多設計方向的建議，和風格關鍵字，讓我可以很快速的進行設計風格的拆解和重新設計的方向。將設計過的版本給ai看，也會給出滿有用的修正建議，滿有幫助的我覺得。只是canva免費版限制還是比較多一點，我有以其他免費圖庫和ps輔助使用，這樣工作起來比較順暢。</p><p id="40de764e-7bbd-80a3-a207-ee43fb039372" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
