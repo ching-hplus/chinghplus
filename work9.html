@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>A5 經典調酒知識性桌曆｜企劃與 AI 協作全指南</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="436e764e-7bbd-80d5-91d5-e68315ddeaaa" class="page sans"><header><h1 class="page-title" dir="auto">A5 經典調酒知識性桌曆｜企劃與 AI 協作全指南</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="436e764e-7bbd-8073-8b32-f4b5c7f66a36" class="" dir="auto">113405095 李寈</p><h2 id="436e764e-7bbd-813b-abd3-faa732e76ede" class="" dir="auto">一、 專案核心設定</h2><ul id="436e764e-7bbd-8174-a733-edaf7314a97f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>成品規格：</strong> 橫式 A5（<strong>210 × 148 mm</strong>），建議選用 <strong>250g 以上象牙卡或瑞典一級卡</strong>（無反光、顯色溫潤、挺度佳）。</li></ul><ul id="436e764e-7bbd-81a7-8d66-d30927bc734d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計風格：</strong> 極簡無描邊剪紙色塊（Lineless Paper-Cut Collage）＋ 高飽和撞色 ＋ 粗糙暖棕色牛皮紙質感。</li></ul><ul id="436e764e-7bbd-81df-89e5-dede3bfb8c88" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>編排邏輯：</strong> 「六大基酒 × 四季風味曲線」雙軸編排（春季草本花果 → 夏季碎冰消暑 → 秋季苦甜果香 → 冬季濃厚暖身）。</li></ul><hr id="436e764e-7bbd-81c0-b442-e3182a745adf" dir="auto"/><h2 id="436e764e-7bbd-81f8-bc88-e30502443982" class="" dir="auto">二、 橫式 A5 版面網格規範（單位：mm）</h2><p id="436e764e-7bbd-81ca-8b11-fbb173d16d5a" class="" dir="auto">建立檔案時設定 <strong>寬 210 mm × 高 148 mm</strong>，<strong>四邊出血 3 mm</strong>，並依以下安全距離拉出參考線：</p><ul id="436e764e-7bbd-8119-a031-e5d70674f706" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>頂部線圈裝訂安全區：</strong> 距離頂邊 <strong>18 mm</strong>（避開雙線圈打孔位置）。</li></ul><ul id="436e764e-7bbd-818a-97c7-c2ddf9a5f24e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>左、右、底部安全邊距：</strong> 各 <strong>10 mm</strong>（實際可排安全區域為 <strong>190 × 120 mm</strong>）。</li></ul><ul id="436e764e-7bbd-8180-bd31-de93e5aa80a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>左右雙欄比例（不對稱構圖）：</strong><ul id="436e764e-7bbd-819d-98e4-fceed3c06436" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>左欄（佔比約 35–40%）：</strong> 放置微傾的調酒剪紙插畫，搭配斜貼的螢光黃橢圓酒名貼紙（如 <code>GIN FIZZ</code>），左下角放置超大月份數字（如 <code>1</code>）。</li></ul><ul id="436e764e-7bbd-813a-a221-d6a004426d99" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>右欄（佔比約 60–65%）：</strong><ul id="436e764e-7bbd-815c-9b59-e0fdc24647a7" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>上半部（月曆矩陣區）：</strong> 7 欄（SUN–SAT）× 5～6 列的月曆格線與等寬日期數字。</li></ul><ul id="436e764e-7bbd-81ef-8f04-fbf8659e021d" class="bulleted-list" dir="auto"><li style="list-style-type:square"><strong>下半部（知識科普區）：</strong> 70–85 字核心冷知識短文（內文建議 <code>8–8.5 pt</code>，行距 <code>13–14 pt</code>）。</li></ul></li></ul></li></ul><hr id="436e764e-7bbd-81e4-835f-f461f65b8b89" dir="auto"/><h2 id="436e764e-7bbd-81d2-976f-e3eda5357f03" class="" dir="auto">三、 AI 協作與視覺統一策略</h2><ol type="1" id="436e764e-7bbd-81fc-bae3-fb0ae6f1d6d3" class="numbered-list" start="1" dir="auto"><li><strong>固定風格錨點（Style Anchor）：</strong> 鎖定「微傾視角、左側三分之一構圖、右側三分之二純牛皮紙留白、無描邊扁平色塊、無陰影」。</li></ol><ol type="1" id="436e764e-7bbd-81ab-af5d-f81f8f1776cb" class="numbered-list" start="2" dir="auto"><li><strong>圖文分離分工：</strong> AI 專注產出「無字純插畫牛皮紙底圖」，文字、貼紙、月曆格線全數交由排版軟體（Illustrator / InDesign）疊加，確保 12 個月網格與字體 100% 對齊。</li></ol><ol type="1" id="436e764e-7bbd-814e-bd2a-dcbe212e4cca" class="numbered-list" start="3" dir="auto"><li><strong>墊圖維持一致性：</strong> 每次生成新月份時，附上已定案的 1 月基準圖作為風格參考，確保牛皮紙纖維與色塊飽滿度一致。</li></ol><hr id="436e764e-7bbd-81bd-a409-d8ae6df1188e" dir="auto"/><h2 id="436e764e-7bbd-81c4-a95b-ead87bcc4f32" class="" dir="auto">四、 12 個月經典調酒大綱與知識文案</h2><h3 id="436e764e-7bbd-8195-8e43-c7cc064a3ac9" class="" dir="auto">春季：草本與酸甜花果（醒腦序曲）</h3><ul id="436e764e-7bbd-81c7-acdb-cf115c650bb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1 月｜琴費士（Gin Fizz）</strong> · 基酒：琴酒<ul id="436e764e-7bbd-81df-b1c0-c0cad76492fe" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 「Fizz（氣泡聲）」是飲料界的擬聲詞。19 世紀末誕生於美國紐奧良，調酒師將琴酒、檸檬汁與糖漿用力搖盪後倒入蘇打水，飲用時會發出「嘶嘶」聲而得名。這也是早期白天就能合法飲用的「晨間醒酒飲料」。</li></ul></li></ul><ul id="436e764e-7bbd-816d-a1c6-d0df6ddfbf5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>2 月｜柯夢波丹（Cosmopolitan）</strong> · 基酒：伏特加<ul id="436e764e-7bbd-81c3-84f4-e5f054a3a841" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 因影集《慾望城市》爆紅的現代經典。1980 年代調酒師為了讓柑橘伏特加更順口，加入蔓越莓汁與君度橙酒，調出亮眼的寶石粉紅色。它證明了色彩美學與流行文化如何讓一杯酒成為時代符號。</li></ul></li></ul><ul id="436e764e-7bbd-81b2-951a-e55736791df1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>3 月｜白色佳人（White Lady）</strong> · 基酒：琴酒<ul id="436e764e-7bbd-813b-a27e-d652634e89b6" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 名字源自 1920 年代的倫敦劇場名劇。傳奇調酒師 Harry MacElhone 最初用薄荷酒調製，後來改用琴酒搭配君度橙酒與檸檬汁，創造出「酸、甜、烈」完美平衡的「酸酒（Sour）」公式，是認識經典比例的入門磚。</li></ul></li></ul><h3 id="436e764e-7bbd-8196-95f5-e642f3e3bce4" class="" dir="auto">夏季：碎冰、氣泡與熱帶（陽光消暑）</h3><ul id="436e764e-7bbd-81b5-94de-d563e49b60af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>4 月｜莫希托（Mojito）</strong> · 基酒：蘭姆酒<ul id="436e764e-7bbd-8103-b5f7-f78aa8afdcad" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 海明威最愛的古巴國民調酒。起源可追溯至 16 世紀海盜用甘蔗烈酒混合薄荷、青檸預防敗血症的藥酒。調製關鍵在於「輕拍」而非「搗爛」薄荷葉——拍擊能釋放葉片表面的芳香精油，搗爛反而會擠出葉綠素的苦澀味。</li></ul></li></ul><ul id="436e764e-7bbd-8112-84e2-cd36e0458770" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>5 月｜瑪格麗特（Margarita）</strong> · 基酒：龍舌蘭<ul id="436e764e-7bbd-81b1-b80e-c2227be695da" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 杯口抹鹽不只是為了好看。鹽粒能抑制舌頭對龍舌蘭苦味與酒精刺激的敏感度，同時放大青檸的酸甜果香。傳說 1948 年一位社交名媛在派對上調製此酒，從此奠定了「龍舌蘭＋橙酒＋青檸」的黃金三角公式。</li></ul></li></ul><ul id="436e764e-7bbd-815c-aa81-fab863488463" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>6 月｜鳳梨可樂達（Piña Colada）</strong> · 基酒：蘭姆酒<ul id="436e764e-7bbd-81b7-8074-ca59255c3a1d" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 波多黎各的「國飲」，連誕生紀念日都有。1954 年調酒師將白蘭姆酒、椰漿與鳳梨汁打成冰沙，創造出熱帶度假的代名詞。關鍵秘密在於「椰漿（Cream of Coconut）」而非無糖椰奶，濃郁糖分才能撐起冰沙的滑順口感。</li></ul></li></ul><h3 id="436e764e-7bbd-8112-976d-d211593ede30" class="" dir="auto">秋季：苦甜轉折與果香（味蕾層次）</h3><ul id="436e764e-7bbd-81d2-90ae-d85b1740d498" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>7 月｜自由古巴（Cuba Libre）</strong> · 基酒：蘭姆酒<ul id="436e764e-7bbd-8110-a90c-cd19865328ad" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 名字是一句歷史口號，意思是「自由的古巴」。1900 年美西戰爭結束後，美軍駐紮哈瓦那，將剛引進古巴的可口可樂倒入當地蘭姆酒並擠入青檸，舉杯高喊「Por Cuba Libre!」，讓這杯看似簡單的調酒寫下歷史。</li></ul></li></ul><ul id="436e764e-7bbd-8112-955f-c4ad4c738b87" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>8 月｜內格羅尼（Negroni）</strong> · 基酒：琴酒<ul id="436e764e-7bbd-8174-9d6c-e0ed44c7a0a2" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 最容易記住的「1：1：1」黃金比例。1919 年義大利的 Negroni 伯爵嫌「美式咖啡調酒（Americano）」太淡，請酒保把蘇打水換成琴酒，並改用橙皮裝飾。琴酒、甜苦艾酒與金巴利等比例混合，造就先苦後甘的大人味。</li></ul></li></ul><ul id="436e764e-7bbd-8132-8aff-c30d73392f56" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>9 月｜邊車（Sidecar）</strong> · 基酒：白蘭地<ul id="436e764e-7bbd-813c-94a7-d81f5c8e2e34" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 名字來自一次世界大戰的「摩托車邊車」。傳說一位美軍上尉總搭著朋友的邊車去巴黎酒吧點這杯酒而得名。它以干邑白蘭地為基底，融合橙酒的柑橘香與檸檬的酸度，展現出法國白蘭地優雅圓潤的果乾氣息。</li></ul></li></ul><h3 id="436e764e-7bbd-8126-8763-c0253e8ee344" class="" dir="auto">冬季：煙燻、香料與濃厚（冬夜暖身）</h3><ul id="436e764e-7bbd-81fc-9a97-ee0c82ee6c25" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>10 月｜威士忌酸酒（Whiskey Sour）</strong> · 基酒：威士忌<ul id="436e764e-7bbd-81c6-be54-f2a5a36f2195" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 加入「蛋白」是為了創造天鵝絨般的口感。調酒師會先不加冰塊進行「乾搖（Dry Shake）」，讓蛋白打發成綿密泡沫，再加冰搖盪降溫。這層白色泡沫不僅能鎖住香氣，更能柔化波本威士忌的辛辣感。</li></ul></li></ul><ul id="436e764e-7bbd-81e4-b93e-ed1ff639f980" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>11 月｜古典（Old Fashioned）</strong> · 基酒：威士忌<ul id="436e764e-7bbd-81a9-a3c2-c7e9313f1c11" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 「Cocktail（雞尾酒）」這個詞最早的定義。1806 年報紙將雞尾酒定義為「烈酒、糖、水與苦精的混合物」，這正是古典調酒的配方。當 19 世紀末流行加入各種花俏利口酒時，老派酒客要求「照舊式做法（Old Fashioned）」而得名。</li></ul></li></ul><ul id="436e764e-7bbd-8192-a1db-c9c3b4b60212" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>12 月｜愛爾蘭咖啡（Irish Coffee）</strong> · 基酒：威士忌<ul id="436e764e-7bbd-8102-a12b-ce34f9c0a565" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>核心知識：</strong> 為了讓冷冽鮮奶油浮在熱咖啡上，必須先「搖晃」奶油。1940 年代愛爾蘭機場酒保為寒冷的旅客調製了這杯熱飲：熱咖啡與威士忌加糖提供浮力，頂層鋪上微打發的冰鮮奶油。喝的時候不要攪拌，讓熱咖啡穿過冰奶油入口。</li></ul></li></ul><hr id="436e764e-7bbd-8150-ac65-c904a079341b" dir="auto"/><h2 id="436e764e-7bbd-81ba-9f7b-ff2d384a0969" class="" dir="auto">五、 7～12 月待生成 AI 繪圖 Prompt 備份</h2><p id="436e764e-7bbd-8114-bf1c-c288e9b42093" class="" dir="auto"><em>(註：1～6 月底圖已生成完成，以下保留 7～12 月指令供後續接續生成)</em></p><ul id="436e764e-7bbd-8184-8285-ed33126e9986" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>7 月（自由古巴 Cuba Libre）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a tall highball glass filled with deep burnt-umber and crimson-amber cola cocktail, geometric white ice cubes, bright kelly-green lime wedges submerged inside, and playful floating sky-blue and white fizz bubbles rising above the rim. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><ul id="436e764e-7bbd-81b0-9dbb-fcdba7c98521" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>8 月（內格羅尼 Negroni）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a heavy-bottomed short rocks glass filled with vibrant vermilion-red negroni cocktail, containing one large geometric translucent white square ice block and a bold bright tangerine-orange peel curl draped over the rim, accented with floating orange and red circular dots. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><ul id="436e764e-7bbd-8162-a222-e60fe587a54a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>9 月（邊車 Sidecar）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a stemmed cocktail glass filled with warm golden-amber sidecar cocktail, accented with a crisp white sugar rim edge and a bold bright lemon-yellow spiral peel hanging off the side, with floating yellow and white circular dots. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><ul id="436e764e-7bbd-8196-8d4d-df576539397f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>10 月（威士忌酸酒 Whiskey Sour）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a short rocks glass filled with rich marigold-amber whiskey cocktail, topped with a thick cloud-like pure white egg-white foam layer dotted with three bright crimson-red bitters drops, garnished with a bright yellow lemon half-wheel and red cherry on a pick. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><ul id="436e764e-7bbd-81bf-805e-dade2816b34f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>11 月（古典 Old Fashioned）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a wide lowball rocks glass filled with deep burnt-orange and mahogany-amber bourbon cocktail, containing a large geometric pale-blue ice cube, garnished with a vibrant orange peel twist and a deep scarlet cherry on a cocktail pick, with floating warm amber and yellow dots. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><ul id="436e764e-7bbd-81c8-a4ac-cf70ea6a25c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>12 月（愛爾蘭咖啡 Irish Coffee）：</strong><br/>&gt; Create a flat front-facing full-bleed horizontal graphic design layout in 3:2 landscape aspect ratio, matching the exact minimalist lineless paper-cut aesthetic, vibrant pop colors, and textured raw warm brown kraft paper background. Asymmetric composition: positioned strictly on the left third of the frame is a slightly tilted, playful minimalist flat paper-cut illustration of a clear stemmed Irish coffee glass mug with a side handle, filled with deep espresso-black hot coffee topped with a thick, distinct layer of pure white whipped cream, accented with playful floating white and warm gold steam dots above the glass. Leave the entire right two-thirds of the canvas completely empty, clean, unobstructed raw warm brown kraft paper negative space for future typography layout. Zero outlines, no gradients, solid flat pop colors, no drop shadows. Do not render any text, numbers, labels, or stickers.</li></ul><hr id="436e764e-7bbd-80d8-ac92-fcd767deaf4a" dir="auto"/><h2 id="436e764e-7bbd-8085-8018-fd3cc67c1322" class="" dir="auto">心得</h2><p id="436e764e-7bbd-8096-91a2-f79fc847866b" class="" dir="auto">我這次的工作流程是先跟Gemini討論月曆製作方向、文案內容和與AI協作的prompt，不過由於我不太喜歡Gemini生的圖，所以改成在Chatgpt生圖。但是AI生圖似乎很難統一每一張月曆的格式，所以就選擇用gpt生成插畫和底圖，再用adobe illustrator 排版月曆文字的部分。因為自己排版要花的時間比想像中的長，所以遲交了，我感到很抱歉。而且重複編排月曆文字的過程好枯燥，其實覺得這部分最應該被AI取代，不過AI在文字方面似乎比較弱比較會出錯，很難過。</p><hr id="436e764e-7bbd-8039-9406-fdaf7d043fed" dir="auto"/><h2 id="436e764e-7bbd-80e0-b439-f500193b0c91" class="" dir="auto">重點圖卡</h2><figure id="436e764e-7bbd-8046-a250-cccd4152e3f8" class="image" data-notion-image="Gemini_Generated_Image_97d3wo97d3wo97d3.jpeg" dir="ltr"><a href="Gemini_Generated_Image_97d3wo97d3wo97d3.jpeg"><img style="width:704px" src="Gemini_Generated_Image_97d3wo97d3wo97d3.jpeg"/></a></figure><hr id="436e764e-7bbd-8070-8320-ef13164d06c3" dir="auto"/><h2 id="436e764e-7bbd-80e0-852e-c6b75c3cfd89" class="" dir="auto">AI對話連結</h2><p id="436e764e-7bbd-809d-b011-d0201e20d826" class="" dir="auto"><a href="https://share.gemini.google/QsBvvnuu7rsE">https://share.gemini.google/QsBvvnuu7rsE</a></p><p id="436e764e-7bbd-8065-8edb-ee363a872d8e" class="" dir="auto"><a href="https://chatgpt.com/share/6b202fc2-c85c-83e8-a551-30b1d4af4a3c">https://chatgpt.com/share/6b202fc2-c85c-83e8-a551-30b1d4af4a3c</a></p><p id="436e764e-7bbd-809c-bcce-d5565b36aa0f" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
