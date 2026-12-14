@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業６－台北設計獎作品討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="413e764e-7bbd-80e1-871d-cd1550fca86a" class="page sans"><header><img class="page-cover-image" src="167968ab-95a3-4d4c-9ad5-b479f4710419.jpg" style="object-position:center 53.410000000000004%"/><h1 class="page-title" dir="auto">作業６－台北設計獎作品討論</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="413e764e-7bbd-8040-94c0-e19d65f74d11" class="" dir="auto">　113405095 廣告三 李寈</p><h1 id="413e764e-7bbd-818c-8baf-d036831404ef" class="" dir="auto">《Kozyra inside Kobro》作品解析與視覺傳達設計學習指南</h1><hr id="413e764e-7bbd-81f1-a202-e9cdfb62d73a" dir="auto"/><h2 id="413e764e-7bbd-81ea-9a10-c688dd3f6255" class="" dir="auto">📌 作品基本資訊</h2><ul id="413e764e-7bbd-81cf-b72f-d5cef3d54acb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱</strong>：《Kozyra inside Kobro》（波蘭原文：<em>KOZYRA W KOBRO</em>）</li></ul><ul id="413e764e-7bbd-8114-88d7-f552ce271c26" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計師</strong>：Krzysztof Guzek</li></ul><ul id="413e764e-7bbd-81e5-a4ed-ef7e94864000" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>獲獎獎項</strong>：臺北設計獎 視覺傳達設計類 評審特別推薦獎</li></ul><ul id="413e764e-7bbd-81ca-8a57-c8d8d9afac76" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品類型</strong>：展覽視覺海報設計 / 文字排版（Typography）</li></ul><ul id="413e764e-7bbd-8099-a3a0-f88fc0061a99" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品資訊連結</strong>：<a href="https://taipeidaward.taipei/Post/182891">https://taipeidaward.taipei/Post/182891</a></li></ul><hr id="413e764e-7bbd-8130-b631-fc464773b182" dir="auto"/><h2 id="413e764e-7bbd-812a-aaf4-c8a31130dad6" class="" dir="auto">一、 展覽背景與藝術家符號對比</h2><p id="413e764e-7bbd-8120-b684-c0779b9726de" class="" dir="auto">展覽將當代藝術家置於歷史名人的美術館空間內，形成一場跨時空的女性藝術家對話：</p><h3 id="413e764e-7bbd-81a4-a01d-d7fb79623a9e" class="" dir="auto">1. 展覽主角：Katarzyna Kozyra（卡塔知娜·柯茲拉）</h3><ul id="413e764e-7bbd-812c-b2d9-ece37e62da97" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>藝術特色</strong>：波蘭極具爭議與代表性的當代行為藝術家。創作高度圍繞在<strong>肉身（Corporeality）、裸體、性別視角、老化與疾病</strong>，擅長打破社會對女性身體的禁忌。</li></ul><ul id="413e764e-7bbd-81ab-a635-eb75c61ff760" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺符號</strong>：肉體、肌膚、軟質的、被束縛或暴露的狀態。</li></ul><h3 id="413e764e-7bbd-81e2-917d-ea245bd55811" class="" dir="auto">2. 展覽場地 / 致敬對象：Katarzyna Kobro（卡塔知娜·科布羅）</h3><ul id="413e764e-7bbd-81b9-afd4-fda2d7d4772e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>藝術特色</strong>：20 世紀前衛波蘭雕塑家、構成主義（Constructivism）先驅。作品以幾何鋼板、空間構成與開放性結構著稱，偏好使用黑、白、紅等無彩色與原色，展現極度理性的建築性語彙。</li></ul><ul id="413e764e-7bbd-81d5-9be8-c92ba60dcb70" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺符號</strong>：幾何、開放結構、黑白色塊、硬質的空間容器。</li></ul><hr id="413e764e-7bbd-810c-a8f9-f12b1c45efaf" dir="auto"/><h2 id="413e764e-7bbd-81b2-a5ef-fb247c25c562" class="" dir="auto">二、 概念轉譯與字型設計特色</h2><p id="413e764e-7bbd-8157-8efe-d5127d01ecb2" class="" dir="auto">設計師未直接引用具體作品圖像，而是將兩位藝術家的精神完全轉化為純文字結構：</p><ol type="1" id="413e764e-7bbd-81ae-a8c6-c742b9b847ae" class="numbered-list" start="1" dir="auto"><li><strong>「字體肉身化」—— KOZYRA 的肌膚意象</strong><ul id="413e764e-7bbd-81b0-b2c2-f6c7465f41db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用<strong>肉色（Flesh-colored）</strong>字體代表 KOZYRA，如同具有溫度的肌膚與肉體，被鑲嵌與隱藏在代表展覽空間（KOBRO）的字形中。</li></ul></li></ol><ol type="1" id="413e764e-7bbd-8108-8bdf-d5b276e42517" class="numbered-list" start="2" dir="auto"><li><strong>「字體空間化」—— KOBRO 的容器結構</strong><ul id="413e764e-7bbd-818f-81a4-f0a8529f9b73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">代表 KOBRO 的字體採用黑色、剛硬的幾何型態。黑色字母成為「空間」與「框架」，包裹肉色的 KOZYRA 字母，點出展名「Kozyra 在 Kobro 裡面（Kozyra inside Kobro）」的雙重意涵。</li></ul></li></ol><ol type="1" id="413e764e-7bbd-8174-9c52-feadb001894a" class="numbered-list" start="3" dir="auto"><li><strong>「紅線的穿透與束縛」—— 視覺動線與張力</strong><ul id="413e764e-7bbd-810c-bb2b-c13f56bc4f88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一條貫穿字體、拉緊的鮮紅線段，將兩位藝術家的名字串聯，同時產生「束縛、切割、交織」的視覺張力，暗喻女性藝術家突破藝術邊界的掙扎與對話。</li></ul></li></ol><hr id="413e764e-7bbd-8181-bf1a-fed8b5fc45ba" dir="auto"/><h2 id="413e764e-7bbd-81bd-8bc9-f5e7678476f7" class="" dir="auto">三、 純視覺風格與設計元素拆解</h2><p id="413e764e-7bbd-814c-9d80-f796a6329ee8" class="" dir="auto">即便不瞭解背景脈絡，該作品依然具有極強的視覺衝擊力，其視覺策略包含：</p><h3 id="413e764e-7bbd-818b-a9af-fa039ecbcbca" class="" dir="auto">視覺風格（Visual Styles）</h3><ul id="413e764e-7bbd-8194-959c-cbedf12bb223" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>新構成主義（Neo-Constructivism）</strong>：剛硬的幾何結構、塊面堆疊、極致的黑紅白對比，將文字當作「建築結構」構建空間感。</li></ul><ul id="413e764e-7bbd-81e1-bce3-d19d09a95036" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>瑞士國際風格（International Typographic Style）</strong>：理性的文字排版，將字型提升為視覺主角，具嚴謹的網格感與數學邏輯。</li></ul><ul id="413e764e-7bbd-8114-bf97-f5907b2e36ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>概念性極簡主義（Conceptual Minimalism）</strong>：貫徹「Less is More」，拋棄具象圖像，僅用字體、色彩與單一線段創造強烈張力。</li></ul><h3 id="413e764e-7bbd-8150-b86c-ce44dc3d8ede" class="" dir="auto">核心視覺元素（Design Elements）</h3><table id="413e764e-7bbd-8197-ab57-f0057e0d6c66" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="413e764e-7bbd-81a8-ba15-ce65b3a08004" dir="ltr"><th id="N=ja" class="simple-table-header-color simple-table-header">視覺元素</th><th id="vLR`" class="simple-table-header-color simple-table-header">設計表現手法</th><th id="^SL~" class="simple-table-header-color simple-table-header">視覺衝擊與心理感受</th></tr></thead><tbody><tr id="413e764e-7bbd-819d-8bea-d1af7e420630" dir="ltr"><td id="N=ja" class=""><strong>正負空間與層次</strong></td><td id="vLR`" class="">將黑色的「KOBRO」做為大字，肉色的「KOZYRA」做為小字填入黑色字體的負空間中。</td><td id="^SL~" class="">產生「穿透」與「嵌套」的視覺錯視，焦點在黑字與肉色字間切換，創造豐富的深度感。</td></tr><tr id="413e764e-7bbd-816b-8cd0-c98671712073" dir="ltr"><td id="N=ja" class=""><strong>高對比色彩計畫</strong></td><td id="vLR`" class="">無彩色（極黑/純白）+ 低飽和暖色（肉粉色）+ 高飽和點綴色（鮮紅色）。</td><td id="^SL~" class="">黑白帶來冷酷穩定感；肉粉色注入溫度與有機感；鮮紅色一瞬間破開畫面成為視覺焦點。</td></tr><tr id="413e764e-7bbd-8178-b48c-fa96efec24f1" dir="ltr"><td id="N=ja" class=""><strong>動態紅線</strong></td><td id="vLR`" class="">極細、鮮紅的斜線貫穿中央，切過剛硬的文字塊面。</td><td id="^SL~" class="">作為「破局元素」，讓原本靜止、幾何的文字結構產生拉扯、切割的動態能量。</td></tr><tr id="413e764e-7bbd-81bd-9536-c100d33895f2" dir="ltr"><td id="N=ja" class=""><strong>幾何無襯線字體</strong></td><td id="vLR`" class="">純粹的幾何結構（正圓、直線、銳角），去除了裝飾細節。</td><td id="^SL~" class="">傳達出極強的工業感、理性美學與現代雕塑感。</td></tr><tr id="413e764e-7bbd-8192-9c25-e96a53e6b758" dir="ltr"><td id="N=ja" class=""><strong>垂直長條構圖</strong></td><td id="vLR`" class="">拉長比例的矩形海報框限，搭配上下緊湊的文字佈局。</td><td id="^SL~" class="">強化向上延伸與沉降的重力感，產生類似展覽現場高聳牆面的空間擠壓感。</td></tr></tbody></table><hr id="413e764e-7bbd-812b-b360-eb38f6dfefff" dir="auto"/><h2 id="413e764e-7bbd-810e-9387-d5589b30a61d" class="" dir="auto">四、 視覺傳達設計的能力培養與工具建議</h2><p id="413e764e-7bbd-81ca-aea4-cb88920dc3f3" class="" dir="auto">若想訓練「將複雜概念高度抽象化，並轉譯為俐落視覺語言」的能力，可從以下三個面向切入：</p><h3 id="413e764e-7bbd-81d3-a5a8-d2d4ee252f83" class="" dir="auto">1. 概念提煉：從「文本」到「核心符號對」</h3><ul id="413e764e-7bbd-8156-b298-f1056e4601b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>練習面向</strong>：<ul id="413e764e-7bbd-8116-90b8-c508c144ff24" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>尋找最小視覺公倍數</strong>：用「1 個主名詞 + 1 個動詞/狀態」概括核心（如：肉體被嵌入幾何容器）。</li></ul><ul id="413e764e-7bbd-816a-83fd-eea99ee225a3" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>建立雙軸對立表</strong>：列出互相對抗或交疊的概念（軟/硬、經典/當代、束縛/解放），轉化為對應視覺元素。</li></ul></li></ul><ul id="413e764e-7bbd-8139-aaa7-d6a56e7477bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>推薦工具</strong>：<ul id="413e764e-7bbd-8109-959b-cb4708db562e" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Miro / Milanote</strong>：進行心智圖（Mind Mapping）與概念板（Moodboard）整理。</li></ul><ul id="413e764e-7bbd-812e-b88d-e8e286b8ab85" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>文字轉譯矩陣（Semantic Differential Matrix）</strong>：利用表格將抽象展覽關鍵字對應至具體視覺特徵（顏色、造形、質感、空間關係）。</li></ul></li></ul><h3 id="413e764e-7bbd-811a-afcf-c2aa6be5d216" class="" dir="auto">2. 文字造型與空間：把「字體」當作「雕塑與建築」</h3><ul id="413e764e-7bbd-811e-aeee-da69f28110c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>練習面向</strong>：<ul id="413e764e-7bbd-8175-b244-c5c7738ac1cb" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>負空間與字間關係</strong>：將文字視為「正形」，字體縫隙視為「負形」，利用穿插與咬合表達空間位置。</li></ul><ul id="413e764e-7bbd-8107-bcba-da91b3521a6b" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>文字質感賦予</strong>：運用色彩、邊角、粗細與重疊方式傳達觸覺與情緒。</li></ul></li></ul><ul id="413e764e-7bbd-81d7-8129-e1862bc4f8ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>推薦工具</strong>：<ul id="413e764e-7bbd-819f-922c-ef242803cb77" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Adobe Illustrator</strong>：運用布林運算、路徑管理員與形狀建立程式拆解幾何字體。</li></ul><ul id="413e764e-7bbd-81be-baea-e9fdbdb2be63" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>網格系統（Grid System）</strong>：研讀瑞士風格與構成主義網格，練習建立剛硬結構。</li></ul></li></ul><h3 id="413e764e-7bbd-81e1-abac-f4fb6c42fac7" class="" dir="auto">3. 敘事與張力：用極簡元素創造「視覺故事」</h3><ul id="413e764e-7bbd-813f-a6a0-f9e3ed2e3c47" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>練習面向</strong>：<ul id="413e764e-7bbd-818f-a204-fc13d8035e3c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>減法思維（The Power of Constraint）</strong>：限制顏色、字體數量與視覺元素，逼迫自己用最少元素說完故事。</li></ul><ul id="413e764e-7bbd-81d5-92c1-e28c4efab100" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>異質元素的穿插（Visual Intrusion）</strong>：在極度秩序的排版中引入破局元素（如斜線、位移字元），製造視覺衝突。</li></ul></li></ul><ul id="413e764e-7bbd-8111-bc78-eb233a4b147c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>推薦工具</strong>：<ul id="413e764e-7bbd-81ca-9c91-e17e7fa37c6c" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Procreate / 實體黑白筆</strong>：5 秒內快速畫出 20 種極簡的概念剪影（Thumbnail Sketches）。</li></ul><ul id="413e764e-7bbd-81f4-849e-eb6a75fd2f82" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>Adobe After Effects</strong>：運用動態思維輔助靜態設計，思考元素間「擠壓」或「拉扯」的動態過程。</li></ul></li></ul><hr id="413e764e-7bbd-817c-84b3-e4867562b9bb" dir="auto"/><h3 id="413e764e-7bbd-8162-acde-f22a498aef55" class="" dir="auto">💡 實戰三步驟練習流程</h3><ol type="1" id="413e764e-7bbd-811c-b3cf-e43cf7f11bc8" class="numbered-list" start="1" dir="auto"><li><strong>極簡摘要</strong>：用一句話講完主題的核心衝突或特色。</li></ol><ol type="1" id="413e764e-7bbd-81f7-aa66-ed0326455932" class="numbered-list" start="2" dir="auto"><li><strong>符號轉譯</strong>：將句中的「主詞」與「受詞」分別指定視覺質感（如：質感 A 為字體，質感 B 為色彩/線條）。</li></ol><ol type="1" id="413e764e-7bbd-8188-9638-da212e6d59a7" class="numbered-list" start="3" dir="auto"><li><strong>幾何實驗</strong>：去除色彩與具象插圖，僅利用黑白灰、字體結構與幾何關係做 5 款版面測試，確保單靠視覺結構即可傳達概念。</li></ol><hr id="413e764e-7bbd-8022-b340-defcb981ee3f" dir="auto"/><h2 id="413e764e-7bbd-80b0-9791-d4199d2c6eba" class="" dir="auto">五、對話重點圖卡</h2><figure id="413e764e-7bbd-80a1-b082-c5ae174bc145" class="image" data-notion-image="Gemini_Generated_Image_18m2q318m2q318m2.jpg" dir="ltr"><a href="Gemini_Generated_Image_18m2q318m2q318m2.jpg"><img style="width:2400px" src="Gemini_Generated_Image_18m2q318m2q318m2.jpg"/></a></figure><hr id="413e764e-7bbd-80be-9ddf-ee0ca2573016" dir="auto"/><h2 id="413e764e-7bbd-804f-aba2-c7c2bc69005d" class="" dir="auto">六、設計練習</h2><h1 id="413e764e-7bbd-80e7-8716-ec632e1ce56d" class="" dir="auto">Visible / Invisible：看不見的舞台</h1><h2 id="413e764e-7bbd-8022-9f6d-ec8c2b711b94" class="" dir="auto">海報視覺修改紀錄</h2><h3 id="413e764e-7bbd-80d2-bcc1-f7dba57fe3c1" class="" dir="auto">1. 第一版：建立基本視覺方向</h3><p id="413e764e-7bbd-80ad-bb4b-c0175c20b131" class="" dir="auto"><strong>原始設計要求</strong></p><ul id="413e764e-7bbd-80bf-aa66-d37027ac180e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">直式實驗性平面設計海報。</li></ul><ul id="413e764e-7bbd-803f-867c-fdf088177856" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以 Visible / Invisible 為主要視覺文字。</li></ul><ul id="413e764e-7bbd-80bd-8dd1-efb185a5b804" class="bulleted-list" dir="auto"><li style="list-style-type:disc">參考瑞士國際主義、構成主義與極簡主義。</li></ul><ul id="413e764e-7bbd-808d-a0c2-c9cf9dc3e6b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用黑、白、鮮紅三色。</li></ul><ul id="413e764e-7bbd-80fc-b563-ee1331e87e28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入幾何字體、細線、網格、座標及技術標記。</li></ul><ul id="413e764e-7bbd-80d6-8dae-f254f51474a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過文字重疊、遮蔽與正負空間呈現可見與不可見的層次。</li></ul><p id="413e764e-7bbd-8077-ada4-fb6868d08acc" class="" dir="auto"><strong>第一輪修改方向：</strong></p><ul id="413e764e-7bbd-8057-8b79-c3ab0b872da2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加強大型文字的視覺主導性。</li></ul><ul id="413e764e-7bbd-80b5-b709-fae9329bba19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加文字與幾何色塊的交錯關係。</li></ul><ul id="413e764e-7bbd-80b0-9a38-e01e0b71d8bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓 Visible 與 Invisible 產生更明顯的視覺對比。</li></ul><ul id="413e764e-7bbd-80c4-922f-da86eeccf1d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免畫面過於平均、缺乏構圖節奏。</li></ul><figure id="413e764e-7bbd-80fc-a34c-e76bcf886428" class="image" style="text-align:left" data-notion-image="%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0%EF%BC%9A%E5%8A%87%E5%A0%B4%E6%8A%80%E8%A1%93%E6%B5%B7%E5%A0%B1.png" dir="ltr"><a href="%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0%EF%BC%9A%E5%8A%87%E5%A0%B4%E6%8A%80%E8%A1%93%E6%B5%B7%E5%A0%B1.png"><img style="width:288px" src="%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0%EF%BC%9A%E5%8A%87%E5%A0%B4%E6%8A%80%E8%A1%93%E6%B5%B7%E5%A0%B1.png"/></a></figure><h3 id="413e764e-7bbd-8013-b7b8-c0adf03e3894" class="" dir="auto">2. 第二版：加強文字構成與視覺對比</h3><p id="413e764e-7bbd-80c6-a09d-f8a31525a242" class="" dir="auto"><strong>修改要求</strong></p><ul id="413e764e-7bbd-80f8-9591-c676188bc4b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓構圖更有節奏感，避免單純將文字水平排列。</li></ul><ul id="413e764e-7bbd-8010-b9d4-da70285921be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加強文字正負空間的穿插。</li></ul><ul id="413e764e-7bbd-807b-860f-ec1930b99868" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓 Visible 與 Invisible 互相侵入、切割及重疊。</li></ul><ul id="413e764e-7bbd-8052-842e-ef0589eb1d60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用黑白反轉與紅色幾何區塊強化兩者對比。</li></ul><p id="413e764e-7bbd-80f3-b440-ca1ac1c012c7" class="" dir="auto"><strong>主要調整：</strong></p><ul id="413e764e-7bbd-80fa-b38c-e61b16d464ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">採用更強烈的非對稱構圖。</li></ul><ul id="413e764e-7bbd-8099-bfb1-d862434ec13c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將大型文字拆解、錯位及局部遮蔽。</li></ul><ul id="413e764e-7bbd-8031-b25b-e9ca2463605a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加斜向幾何色塊，創造動態感。</li></ul><ul id="413e764e-7bbd-8011-b3dd-f7935b756dad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓文字本身成為構圖元素，而不只是資訊標題。</li></ul><figure id="413e764e-7bbd-80f7-b63c-f1a93ba98480" class="image" style="text-align:left" data-notion-image="%E7%9C%8B%E5%BE%97%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png" dir="ltr"><a href="%E7%9C%8B%E5%BE%97%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png"><img style="width:288px" src="%E7%9C%8B%E5%BE%97%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png"/></a></figure><h3 id="413e764e-7bbd-80f0-892a-f182ac982fca" class="" dir="auto">3. 第三版：加入 Crew 黑衣人概念</h3><p id="413e764e-7bbd-802f-a050-f8100f871261" class="" dir="auto">前一版雖然有明顯的文字對比，但還沒有真正傳達「幕後工作支撐舞台演出」的概念。</p><p id="413e764e-7bbd-8028-852f-f1becafa1499" class="" dir="auto">因此加入劇場 Crew 的視覺元素。</p><p id="413e764e-7bbd-8069-bf6f-c7e373df79df" class="" dir="auto"><strong>修改要求</strong></p><ul id="413e764e-7bbd-8069-82c2-d85e9c4f2cff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">融入穿著黑衣的劇場工作人員剪影。</li></ul><ul id="413e764e-7bbd-807b-8e55-d23def6ea80d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入燈架、吊掛結構、線路、燈具及器材箱。</li></ul><ul id="413e764e-7bbd-808e-9258-f3cc45de27be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將工作者與黑色幾何色塊結合。</li></ul><ul id="413e764e-7bbd-806b-a3f9-c835b625088a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓幕後工作者不只是裝飾性插圖，而是構成整張海報的重要元素。</li></ul><p id="413e764e-7bbd-80d4-b89d-d473b10c722e" class="" dir="auto"><strong>主要調整：</strong></p><ul id="413e764e-7bbd-80b1-8169-e7f765810b0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在聚光燈及舞台結構附近加入 Crew 剪影。</li></ul><ul id="413e764e-7bbd-803e-9ad8-d687197392d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用黑色區塊呈現後台空間。</li></ul><ul id="413e764e-7bbd-802c-8186-cfddaa1a8f1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓工作者與設備融入黑色背景，呼應黑衣人在劇場中隱藏自己的特性。</li></ul><ul id="413e764e-7bbd-80fa-9074-e354f8fd3c51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以舞台燈光和技術結構連結 Visible 與 Invisible。</li></ul><h3 id="413e764e-7bbd-80ea-b8e5-d928553b53e4" class="" dir="auto">4. 第四版：增加留白、提升可讀性</h3><p id="413e764e-7bbd-80e4-89cb-c6f476a331b2" class="" dir="auto">在加入 Crew 概念後，畫面開始有比較明確的敘事性，但仍需要調整資訊層級與空間分配。</p><p id="413e764e-7bbd-8072-bdf0-ebafdabfdf75" class="" dir="auto"><strong>修改要求</strong></p><ul id="413e764e-7bbd-80c2-aed5-d6156b5c1e8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留構圖節奏感，但增加留白。</li></ul><ul id="413e764e-7bbd-80b4-b2f4-e6bae1b0c680" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加強主標題的文字可讀性。</li></ul><ul id="413e764e-7bbd-80b0-9908-c8ae77ffa17f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過多幾何色塊與線條干擾閱讀。</li></ul><ul id="413e764e-7bbd-8069-bd0e-c07369bff983" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓 Visible 和 Invisible 的對比更清楚。</li></ul><ul id="413e764e-7bbd-8050-bf46-f7df870b17a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留 Crew 黑衣人與劇場設備的視覺概念。</li></ul><p id="413e764e-7bbd-8041-96dd-e2478135e011" class="" dir="auto"><strong>主要調整：</strong></p><ul id="413e764e-7bbd-8025-aa18-ce0bbf2d9154" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少裝飾性線條與不必要的幾何元素。</li></ul><ul id="413e764e-7bbd-8049-9148-e2adc19f81fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拉開主要文字與其他資訊之間的距離。</li></ul><ul id="413e764e-7bbd-8098-a91f-cb78e3d57e5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重新分配黑色區塊與白色留白的比例。</li></ul><ul id="413e764e-7bbd-8065-b4f6-fc838a4f5f41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主標題具有明確的閱讀順序。</li></ul><ul id="413e764e-7bbd-8061-911f-d1e0fb04ea0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用聚光燈作為視線引導，而非單純增加裝飾。</li></ul><figure id="413e764e-7bbd-8011-8a6c-dd548bfccbb8" class="image" style="text-align:left" data-notion-image="%E7%9C%8B%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png" dir="ltr"><a href="%E7%9C%8B%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png"><img style="width:288px" src="%E7%9C%8B%E8%A6%8B%E8%88%87%E7%9C%8B%E4%B8%8D%E8%A6%8B%E7%9A%84%E8%88%9E%E5%8F%B0.png"/></a></figure><h3 id="413e764e-7bbd-80c8-ae4a-e728b768e611" class="" dir="auto">5. 目前最喜歡的視覺方向</h3><p id="413e764e-7bbd-8083-83f7-c6b12a7d7bcd" class="" dir="auto">目前最喜歡的是第四版的設計方向，尤其是以下幾個元素：</p><p id="413e764e-7bbd-80d0-ba57-efe5230f6fb7" class="" dir="auto"><strong>（1）黑色結構承載白色文字</strong></p><p id="413e764e-7bbd-80e0-8ae7-ebc6cff245f7" class="" dir="auto">讓 Invisible 的黑色區塊成為 Visible 文字的承載結構。黑色不只是背景，而是具有實際支撐意義的視覺元素。</p><p id="413e764e-7bbd-800f-94e0-d2f7a8d028d6" class="" dir="auto"><strong>（2）Crew 黑衣人融入黑色幾何構成</strong></p><p id="413e764e-7bbd-804c-88d2-c7ab2f4ce04e" class="" dir="auto">讓工作者與舞台設備、後台結構融為一體，呈現他們雖然不被觀眾注意，卻始終存在於演出之中的概念。</p><p id="413e764e-7bbd-80d4-b507-ef8c93d93a4c" class="" dir="auto"><strong>（3）聚光燈作為可見與不可見的連結</strong></p><p id="413e764e-7bbd-801d-a933-d5630c665760" class="" dir="auto">以紅色燈光建立視覺焦點，象徵觀眾看見的舞台表演，同時暗示背後的燈光技術與操作人員。</p><p id="413e764e-7bbd-80aa-a12b-eaa77f6ab184" class="" dir="auto"><strong>（4）文字與留白的節奏</strong></p><p id="413e764e-7bbd-8095-bb7c-d26d319c5bac" class="" dir="auto">保留大型字體帶來的視覺張力，同時透過留白讓文字更容易辨識，避免整張海報過度擁擠。</p><hr id="413e764e-7bbd-8041-a704-eb4ddc238c45" dir="auto"/><h3 id="413e764e-7bbd-8019-92ca-d03301882f05" class="" dir="auto">6. 後續修改時應保留的原則</h3><ul id="413e764e-7bbd-800f-a35c-d5314503f764" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留 Visible / Invisible 的大型字體構成。</li></ul><ul id="413e764e-7bbd-8044-842a-f949993836ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留黑、白、紅三色系統。</li></ul><ul id="413e764e-7bbd-800b-89d4-e2a2222129aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留 Crew 黑衣人與劇場技術設備。</li></ul><ul id="413e764e-7bbd-80a2-bbbc-c60e16814838" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強化黑色幾何結構與白色文字之間的承載關係。</li></ul><ul id="413e764e-7bbd-8060-827f-d5bbfe6a7873" class="bulleted-list" dir="auto"><li style="list-style-type:disc">維持非對稱構圖及視覺節奏。</li></ul><ul id="413e764e-7bbd-8099-8cde-d418a14ed6f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留適當留白，優先確保文字可讀性。</li></ul><ul id="413e764e-7bbd-8038-9e64-d0fc81e41fe1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少純裝飾性的線條與色塊。</li></ul><p id="413e764e-7bbd-803a-8717-f4430d89a578" class="" dir="auto"><strong>最終設計概念：</strong></p><p id="413e764e-7bbd-80e8-85a9-cbfed2375fcd" class="" dir="auto">讓 Invisible 的黑色結構支撐 Visible 的舞台文字，透過 Crew、燈光與後台設備，呈現一場完整演出背後看不見的工作。</p><hr id="413e764e-7bbd-80c0-bdcc-e164a9ce3571" dir="auto"/><h2 id="413e764e-7bbd-801a-b664-eecfb58c2384" class="" dir="auto">AI對話連結</h2><p id="413e764e-7bbd-8044-ac9e-d100f35ff9b1" class="" dir="auto"><a href="https://share.gemini.google/Hlf6QoXZUQSG">https://share.gemini.google/Hlf6QoXZUQSG</a></p><p id="413e764e-7bbd-80aa-9872-fcc982d851a3" class="" dir="auto"><a href="https://chatgpt.com/share/6af193ca-061c-83ee-9def-0f3f3d5dce61">https://chatgpt.com/share/6af193ca-061c-83ee-9def-0f3f3d5dce61</a></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
